@@ -55,16 +55,12 @@ In a second terminal:
 | Browser: empty and error states, no sideways scroll at 360px | Passed |
 
 
-## Known limitations
-- No user accounts: everyone sees the same tasks
-- No pagination or search
-- Local development setup only (no deployment configuration)
 
-## AI assistance
-The initial code, tests and this README were generated with Claude.
-
-## Code0 usage
-_To be completed by me after actually using the extension._
-
-| Date | Prompt | What Code0 suggested | What I changed | How I verified it |
-|---|---|---|---|---|
+## CodeZero usage
+- Prompt (AI Chat, OpenRouter): "Explain how adding a task works, from the form in App.jsx to saving in MongoDB. Don't change any code."
+- Result: it traced App.jsx, the Vite proxy, Express route, controller and Task model.
+- Verified: I compared the route, controller and error handler with the code.
+- Correction: database failures show only "Server error" in the UI.
+- Git Tree: checked that my first commit had `.env.example` and not `.env`.
+- Chat with Copilot failed (403), so I switched to OpenRouter.
+- No application code was changed using CodeZero.
