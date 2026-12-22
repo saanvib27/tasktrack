@@ -64,3 +64,7 @@ In a second terminal:
 - Git Tree: checked that my first commit had `.env.example` and not `.env`.
 - Chat with Copilot failed (403), so I switched to OpenRouter.
 - No application code was changed using CodeZero.
+
+- Prompt 2: reviewed validation in Task.js and taskController.js.
+- Verified: dueDate "tomorrow" is rejected, correcting CodeZero's first answer.
+- Known limitations: past due dates and numeric titles are accepted.
