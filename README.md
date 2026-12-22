@@ -1,70 +1,72 @@
 # TaskTrack – Student Task Manager
-A small MERN app to add, view, edit, delete and filter study tasks.
+
+A small MERN-stack app that helps students add, view, update, delete and filter their study tasks.
 
 ## Features
-- Add, list, edit and delete tasks (title, description, due date)
-- Mark tasks completed or pending, and filter by status
-- Input validation, plus loading, empty and error states
+- Add a task with a title, description and due date
+- View all tasks, sorted by due date
+- Edit and delete tasks
+- Mark tasks as completed or pending
+- Filter by All, Pending or Completed
+- Input validation, with loading, empty and error states
 - Responsive layout
 
 ## Technologies
-MongoDB, Mongoose, Express, React, Node.js, Vite, Axios, CSS, dotenv
+MongoDB Atlas, Mongoose, Express.js, React, Node.js, Vite, Axios, CSS, dotenv
 
-## Structure
+## Architecture
+React (App.jsx) → Axios → Vite proxy → Express route → controller → Mongoose Task model → MongoDB
+
+The response returns along the same path, and React reloads the task list.
+
+## Folder structure
     server/  models/ routes/ controllers/ server.js
     client/  src/ (App.jsx, main.jsx, index.css) index.html vite.config.js
 
-## Setup
+## Setup and installation
 Requires Node.js 22.12+ and MongoDB (local or Atlas).
 
-    cd server
+    git clone https://github.com/saanvib27/tasktrack.git
+    cd tasktrack/server
     npm install
-    cp .env.example .env      # Windows: copy .env.example .env
-    npm run dev
-
-In a second terminal:
-
-    cd client
+    cp .env.example .env      # Windows Command Prompt: copy .env.example .env
+    cd ../client
     npm install
-    npm run dev               # open http://localhost:5173
 
 ## Environment variables (server/.env)
 | Name | Purpose | Example |
 |---|---|---|
-| PORT | API port (the Vite proxy expects 5000) | 5000 |
+| PORT | API port | 5000 |
 | MONGO_URI | MongoDB connection string | mongodb://127.0.0.1:27017/tasktrack |
 
-## API
+## Running the application
+Terminal 1, from the project folder:
+
+    cd server
+    npm run dev
+
+Terminal 2, from the project folder:
+
+    cd client
+    npm run dev
+
+Open http://localhost:5173
+
+## API endpoints
 | Method | Endpoint | Action |
 |---|---|---|
-| GET | /api/tasks | List tasks by due date |
-| POST | /api/tasks | Create (title and dueDate required) |
-| PUT | /api/tasks/:id | Edit or change `completed` |
-| DELETE | /api/tasks/:id | Delete |
+| GET | /api/tasks | List tasks |
+| POST | /api/tasks | Create a task |
+| PUT | /api/tasks/:id | Edit a task or change its status |
+| DELETE | /api/tasks/:id | Delete a task |
 
-## Testing
-
-| Check | Result |
-|---|---|
-| Frontend production build | Passed |
-| API create, list, edit, delete, completed/pending | Passed |
-| Missing or blank title, missing or invalid date, empty edit, bad JSON, bad ID (400) | Passed |
-| Delete of unknown ID (404) | Passed |
-| Data kept after restarting MongoDB and the server | Passed |
-| Browser: add, edit, delete, status change, Pending/Completed/All filters | Passed |
-| Browser: empty and error states, no sideways scroll at 360px | Passed |
+## Screenshots
+![TaskTrack app](screenshots/app.png)
+![CodeZero chat](screenshots/codezero.png)
 
 
+### CodeZero tasks
+1. **Tracing a feature:** asked how adding a task works. It traced the form, Vite proxy, route, controller and model. One correction: database failures show only "Server error" in the UI.
+2. **Reviewing validation:** asked which inputs might be wrongly accepted. Claude's sandbox check showed that `dueDate: "tomorrow"` is rejected, although CodeZero first said it might be accepted.
+3. **Checking the commit:** used Git Tree to confirm `.env.example` was committed and `.env` was not.
 
-## CodeZero usage
-- Prompt (AI Chat, OpenRouter): "Explain how adding a task works, from the form in App.jsx to saving in MongoDB. Don't change any code."
-- Result: it traced App.jsx, the Vite proxy, Express route, controller and Task model.
-- Verified: I compared the route, controller and error handler with the code.
-- Correction: database failures show only "Server error" in the UI.
-- Git Tree: checked that my first commit had `.env.example` and not `.env`.
-- Chat with Copilot failed (403), so I switched to OpenRouter.
-- No application code was changed using CodeZero.
-
-- Prompt 2: reviewed validation in Task.js and taskController.js.
-- Verified: dueDate "tomorrow" is rejected, correcting CodeZero's first answer.
-- Known limitations: past due dates and numeric titles are accepted.
